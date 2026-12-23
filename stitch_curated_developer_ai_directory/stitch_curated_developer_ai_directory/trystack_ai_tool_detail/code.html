@@ -1,0 +1,1122 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TryStack — AI Tool Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#145DA0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A2F5C',
+        'light-on-primary-container': '#DDF4FF',
+        'light-secondary': '#0A2F5C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#2E8BC0',
+        'light-on-secondary-container': '#071B3A',
+        'light-tertiary': '#0E5A7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2E8BC0',
+        'light-on-tertiary-container': '#DDF4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2FAFF',
+        'light-on-background': '#071B3A',
+        'light-surface': '#F2FAFF',
+        'light-surface-dim': '#B8E3FA',
+        'light-surface-bright': '#F5FBFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#DDF4FF',
+        'light-surface-container': '#CBEBFF',
+        'light-surface-container-high': '#B8E3FA',
+        'light-surface-container-highest': '#A3DAF5',
+        'light-on-surface': '#071B3A',
+        'light-surface-variant': '#CBEBFF',
+        'light-on-surface-variant': '#234166',
+        'light-outline': '#4D7096',
+        'light-outline-variant': '#9AC9E3',
+        'light-inverse-surface': '#071B3A',
+        'light-inverse-on-surface': '#DDF4FF',
+        'light-inverse-primary': '#7BC7E8',
+        'dark-primary': '#7BC7E8',
+        'dark-on-primary': '#071B3A',
+        'dark-primary-container': '#145DA0',
+        'dark-on-primary-container': '#DDF4FF',
+        'dark-secondary': '#7BC7E8',
+        'dark-on-secondary': '#071B3A',
+        'dark-secondary-container': '#2E8BC0',
+        'dark-on-secondary-container': '#DDF4FF',
+        'dark-tertiary': '#7BC7E8',
+        'dark-on-tertiary': '#071B3A',
+        'dark-tertiary-container': '#145DA0',
+        'dark-on-tertiary-container': '#DDF4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#071B3A',
+        'dark-on-background': '#DDF4FF',
+        'dark-surface': '#071B3A',
+        'dark-surface-dim': '#05142C',
+        'dark-surface-bright': '#145DA0',
+        'dark-surface-container-lowest': '#05142C',
+        'dark-surface-container-low': '#0A2F5C',
+        'dark-surface-container': '#0E3A70',
+        'dark-surface-container-high': '#145DA0',
+        'dark-surface-container-highest': '#2E8BC0',
+        'dark-on-surface': '#DDF4FF',
+        'dark-surface-variant': '#0A2F5C',
+        'dark-on-surface-variant': '#7BC7E8',
+        'dark-outline': '#2E8BC0',
+        'dark-outline-variant': '#145DA0',
+        'dark-inverse-surface': '#DDF4FF',
+        'dark-inverse-on-surface': '#071B3A',
+        'dark-inverse-primary': '#145DA0',
+        'macos-close': '#FF5F57',
+        'macos-minimize': '#FEBC2E',
+        'macos-maximize': '#28C840',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :root {
+      --glass-alpha: 0.68;
+      --glass-blur: 24px;
+    }
+    .macos-liquid-bg {
+      background-color: #EBF7FF;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(20, 93, 160, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(46, 139, 192, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 52% 84%, rgba(123, 199, 232, 0.34) 0%, transparent 50%),
+        linear-gradient(180deg, #F5FBFF 0%, #DDF4FF 100%);
+      background-attachment: fixed;
+    }
+    .glass-panel {
+      background: rgba(245, 251, 255, var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(123, 199, 232, 0.32), 0 12px 32px -12px rgba(7, 27, 58, 0.14);
+    }
+    .glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(20, 93, 160, 0.32), rgba(46, 139, 192, 0.35), rgba(123, 199, 232, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 2px rgba(7, 27, 58, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+    .glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #145DA0;
+      box-shadow: 0 2px 8px rgba(20, 93, 160, 0.32), inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+    }
+    .glass-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #145DA0;
+      box-shadow: 0 2px 8px rgba(20, 93, 160, 0.32), inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+    }
+    html.dark .macos-liquid-bg {
+      background-color: #071B3A;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(20, 93, 160, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(46, 139, 192, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 52% 84%, rgba(123, 199, 232, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #071B3A 0%, #0A2F5C 100%);
+      color: #DDF4FF;
+    }
+    html.dark .glass-panel {
+      background: rgba(10, 47, 92, var(--glass-alpha));
+      box-shadow: inset 0 1px 0 rgba(123, 199, 232, 0.28), inset 0 -1px 0 rgba(7, 27, 58, 0.65), 0 14px 34px -12px rgba(3, 12, 28, 0.55);
+    }
+    html.dark .text-light-on-surface { color: #F0F9FF !important; }
+    html.dark .text-light-on-surface-variant { color: #B8E3FA !important; }
+    html.dark .text-light-primary { color: #7BC7E8 !important; }
+    html.dark .text-light-secondary { color: #7BC7E8 !important; }
+    html.dark .bg-light-primary { background-color: #2E8BC0 !important; color: #FFFFFF !important; }
+    html.dark .bg-light-secondary { background-color: #145DA0 !important; color: #FFFFFF !important; }
+    html.dark .bg-light-surface-container-lowest,
+    html.dark .bg-light-surface-container-lowest\/90 { background-color: rgba(10, 47, 92, 0.92) !important; }
+    html.dark .bg-light-surface-container-lowest\/95 { background-color: rgba(221, 244, 255, 0.92) !important; }
+    html.dark .bg-light-surface-container-low,
+    html.dark .bg-light-surface-container-low\/85,
+    html.dark .bg-light-surface-container-low\/80,
+    html.dark .bg-light-surface-container-low\/75 { background-color: rgba(7, 27, 58, 0.72) !important; }
+    html.dark .bg-light-surface-container,
+    html.dark .bg-light-surface-container\/90 { background-color: rgba(20, 93, 160, 0.45) !important; }
+    html.dark .bg-light-surface-variant { background-color: rgba(20, 93, 160, 0.55) !important; }
+    html.dark .border-light-outline-variant,
+    html.dark .border-light-outline-variant\/60,
+    html.dark .border-light-outline-variant\/50,
+    html.dark .border-light-outline-variant\/40 { border-color: rgba(123, 199, 232, 0.28) !important; }
+    html.dark .border-light-primary { border-color: #7BC7E8 !important; }
+  </style>
+</head>
+<body class="macos-liquid-bg text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- macOS Liquid Glass Top Window Toolbar -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md sm:gap-gutter-lg">
+          <div class="hidden sm:flex items-center gap-1.5 pr-gutter-xs" aria-hidden="true">
+            <span class="w-3 h-3 rounded-full bg-macos-close ring-1 ring-black/10"></span>
+            <span class="w-3 h-3 rounded-full bg-macos-minimize ring-1 ring-black/10"></span>
+            <span class="w-3 h-3 rounded-full bg-macos-maximize ring-1 ring-black/10"></span>
+          </div>
+
+          <a href="../trystack-directory/TryStackDirectory.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+            </span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">TryStack</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low/85 border border-light-outline-variant/50">
+            <a href="../trystack-directory/TryStackDirectory.html" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change">Directory</a>
+            <a href="../trystack-directory/TryStackDirectory.html#quick-try" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change">Quick Try</a>
+            <a href="../trystack-directory/TryStackDirectory.html#learning-tracks" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change">Learning Tracks</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Theme: System" title="Switch theme (Light / Dark / System)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">contrast</span>
+            <span id="theme-toggle-label" class="hidden sm:inline">System</span>
+          </button>
+
+          <a href="../trystack-directory/TryStackDirectory.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-label-lg hidden sm:inline-block" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">All tools</span>
+          </a>
+
+          <a id="header-launch-btn" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-label-lg hidden sm:inline-block" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-md">Launch tool</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Detail Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Breadcrumb & Interactive Tool Switcher -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-mono text-label-sm text-light-on-surface-variant">
+          <a href="../trystack-directory/TryStackDirectory.html" class="hover:text-light-primary">Directory</a>
+          <span aria-hidden="true">/</span>
+          <span id="crumb-category">AI Assistant</span>
+          <span aria-hidden="true">/</span>
+          <span id="crumb-name" class="text-light-on-surface">Gemini</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs md:pb-0" role="tablist" aria-label="Switch AI tool">
+          <button type="button" data-tool-id="gemini" aria-pressed="true" class="tool-switch px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">Gemini</button>
+          <button type="button" data-tool-id="antigravity" aria-pressed="false" class="tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">Antigravity</button>
+          <button type="button" data-tool-id="stitch" aria-pressed="false" class="tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">Google Stitch</button>
+          <button type="button" data-tool-id="opal" aria-pressed="false" class="tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">Google Opal</button>
+          <button type="button" data-tool-id="claude" aria-pressed="false" class="tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">Claude</button>
+          <button type="button" data-tool-id="chatgpt" aria-pressed="false" class="tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">ChatGPT</button>
+          <button type="button" data-tool-id="nemotron" aria-pressed="false" class="tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">NVIDIA Nemotron</button>
+        </div>
+      </div>
+
+      <!-- Tool Overview Hero Card -->
+      <section aria-labelledby="tool-title" class="p-gutter-xl rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md max-w-prose">
+            <div id="tool-icon-box" class="w-14 h-14 rounded-lg bg-light-primary/10 text-light-primary border border-light-outline-variant/40 flex items-center justify-center shrink-0">
+              <span id="tool-icon" class="material-symbols-outlined text-headline-lg" aria-hidden="true">auto_awesome</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 id="tool-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Gemini</h1>
+                <span id="tool-tier-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-mono text-label-sm">Free tier</span>
+              </div>
+              <p id="tool-tagline" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Multimodal assistant from Google for reasoning across code, documents, images, and live web research.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button id="bookmark-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full glass-panel text-light-on-surface border border-light-outline-variant/60 font-label text-label-lg hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span>
+              <span id="bookmark-label" data-design-text-token="label-lg">Save to stack</span>
+            </button>
+
+            <a id="primary-launch-btn" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span id="primary-launch-label" data-design-text-token="label-lg">Try Gemini now</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Key Attributes -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-md border-t border-light-outline-variant/60">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Best for</span>
+            <span id="attr-bestfor" class="font-headline text-title-md text-light-on-surface">Long context &amp; research</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Skill level</span>
+            <span id="attr-level" class="font-headline text-title-md text-light-on-surface">Beginner to Pro</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Access</span>
+            <span id="attr-access" class="font-headline text-title-md text-light-on-surface">Web, Android, iOS</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Pricing</span>
+            <span id="attr-pricing" class="font-headline text-title-md text-light-on-surface tabular-nums">Free + $20/mo Pro</span>
+          </div>
+        </div>
+
+        <!-- Available Models -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/60">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Available models</span>
+            <span id="models-count" class="font-mono text-label-sm text-light-primary tabular-nums">3 models</span>
+          </div>
+          <div id="tool-models-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <!-- Populated by script -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Detail Split: Key Features (Left) & Prompt Tips + Templates (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Key Features -->
+        <section aria-labelledby="features-heading" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="features-heading" class="font-headline text-headline-md text-light-on-surface">Key features</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">4 highlights</span>
+          </div>
+
+          <div id="features-list" class="flex flex-col gap-gutter-md">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+        <!-- Prompt Tips & Ready-to-Try Templates -->
+        <section aria-labelledby="prompts-heading" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="prompts-heading" class="font-headline text-headline-md text-light-on-surface">Prompt tips for better results</h2>
+              <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">tips_and_updates</span>
+            </div>
+            <ul id="tips-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated by script -->
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-light-on-surface">Ready-to-try prompt templates</h3>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Click copy, then launch</span>
+            </div>
+
+            <div id="templates-list" class="flex flex-col gap-gutter-md">
+              <!-- Populated by script -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Companion Tools Section -->
+      <section aria-labelledby="companion-heading" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant/60">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="companion-heading" class="font-headline text-headline-md text-light-on-surface">Pairs well with</h2>
+          <a href="../trystack-directory/TryStackDirectory.html" class="font-label text-label-lg text-light-primary hover:underline">Browse all 24 tools</a>
+        </div>
+
+        <div id="companions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Populated by script -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches TryStackDirectory.html) -->
+    <footer class="border-t border-light-outline-variant/60 glass-panel mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant">TryStack — Curated directory of AI tools, coding practice, and learning communities.</p>
+        <div class="flex items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+          <span>24 platforms indexed</span>
+          <span>·</span>
+          <span>Updated Dec 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Quick-Navigation Menu -->
+    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-gutter-sm">
+      <div id="fab-menu" hidden role="menu" aria-label="Quick navigation" class="w-64 p-gutter-sm rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-1">
+        <div class="px-gutter-sm py-gutter-xs font-mono text-label-sm text-light-on-surface-variant">Quick Navigation</div>
+        <a href="../trystack-directory/TryStackDirectory.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">apps</span>
+          <span>Directory</span>
+        </a>
+        <a href="./ToolDetail.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg bg-light-surface-container/90 text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+          <span>AI Tool Detail</span>
+        </a>
+        <a href="../category-browse/CategoryBrowse.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">filter_list</span>
+          <span>Category Browse</span>
+        </a>
+        <a href="../practice-hub/PracticeHub.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">code</span>
+          <span>Practice &amp; Coding Hub</span>
+        </a>
+        <a href="../bookmarks/Bookmarks.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bookmarks</span>
+          <span>Saved Bookmarks</span>
+        </a>
+        <div class="border-t border-light-outline-variant/60 my-1"></div>
+        <div class="px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Theme</span>
+            <span id="fab-theme-value" class="font-mono text-label-sm text-light-primary">System</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/50" role="group" aria-label="Theme mode">
+            <button type="button" data-theme-mode="light" class="theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Light</button>
+            <button type="button" data-theme-mode="dark" class="theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Dark</button>
+            <button type="button" data-theme-mode="system" class="theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm bg-light-surface-container-lowest text-light-primary shadow-sm transition-colors">System</button>
+          </div>
+        </div>
+        <div class="px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <label for="glass-frost-slider" class="font-mono text-label-sm text-light-on-surface-variant">Glass Frost</label>
+            <span id="glass-frost-value" class="font-mono text-label-sm text-light-primary tabular-nums">68%</span>
+          </div>
+          <input id="glass-frost-slider" type="range" min="45" max="90" value="68" aria-label="Adjust glass frost intensity" class="glass-slider w-full">
+        </div>
+        <div class="border-t border-light-outline-variant/60 my-1"></div>
+        <button id="fab-top-btn" type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md text-left transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span>
+          <span>Back to top</span>
+        </button>
+      </div>
+      <button id="fab-toggle-btn" type="button" aria-expanded="false" aria-controls="fab-menu" aria-label="Open quick navigation menu" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container border border-light-outline-variant/40 flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+        <span id="fab-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const TOOL_DETAILS = {
+      gemini: {
+        name: 'Gemini',
+        category: 'AI Assistant',
+        tier: 'Free tier',
+        icon: 'auto_awesome',
+        tagline: 'Multimodal assistant from Google for reasoning across code, documents, images, and live web research.',
+        url: 'https://gemini.google.com',
+        bestFor: 'Long context & research',
+        level: 'Beginner to Pro',
+        access: 'Web, Android, iOS',
+        pricing: 'Free + $20/mo Pro',
+        features: [
+          { icon: 'description', title: '1M+ token context window', desc: 'Upload entire codebases, PDF textbooks, or lecture transcripts and ask targeted questions across all of them.' },
+          { icon: 'travel_explore', title: 'Deep Research & web grounding', desc: 'Synthesizes multi-source web reports with inline citations you can verify before using in projects.' },
+          { icon: 'code', title: 'Interactive Python & Colab export', desc: 'Runs Python snippets directly in chat and exports notebooks to Google Colab in one click.' },
+          { icon: 'mic', title: 'Multimodal voice & vision', desc: 'Share a screenshot of a bug or math problem and talk through the solution step by step.' }
+        ],
+        tips: [
+          'State your role and output format first (e.g., "Act as a Python tutor; respond with a 3-line summary and a runnable example").',
+          'Upload your syllabus, error log, or screenshot directly instead of retyping it—Gemini reads layout and code together.',
+          'Use "Double-check response" or ask for edge-case tests whenever generating algorithm solutions.'
+        ],
+        templates: [
+          { title: 'Study Guide from Notes', prompt: 'Summarize these lecture notes into 5 key concepts, 3 common mistakes, and a 5-question self-quiz with answers hidden at the bottom.' },
+          { title: 'Python Bug Explainer', prompt: 'Here is my LeetCode Python attempt and the failing test case. Explain why my logic fails in plain English before showing the fixed code.' },
+          { title: 'Project Stack Planner', prompt: 'I want to build a weekend study tracker web app. Propose a simple tech stack, database schema, and 4 milestones.' }
+        ],
+        companions: [
+          { id: 'stitch', name: 'Google Stitch', role: 'AI UI Design', desc: 'Turn your Gemini app plan into responsive HTML screens and design tokens.' },
+          { id: 'antigravity', name: 'Google Antigravity', role: 'Agentic IDE', desc: 'Hand off multi-file implementation and browser testing to autonomous agents.' },
+          { id: 'opal', name: 'Google Opal', role: 'No-Code AI Apps', desc: 'Chain Gemini prompts into a shareable mini-app without writing boilerplate.' }
+        ]
+      },
+      antigravity: {
+        name: 'Google Antigravity',
+        category: 'Agentic IDE',
+        tier: 'Free preview',
+        icon: 'rocket_launch',
+        tagline: 'Agent-first IDE where autonomous Gemini agents plan, edit code, run terminal tests, and verify in browser.',
+        url: 'https://antigravity.google',
+        bestFor: 'Parallel autonomous coding',
+        level: 'Developers',
+        access: 'macOS, Windows, Linux',
+        pricing: 'Free preview',
+        features: [
+          { icon: 'hub', title: 'Multi-agent Mission Control', desc: 'Dispatch parallel agents to scaffold endpoints, write unit tests, and refactor UI simultaneously.' },
+          { icon: 'terminal', title: 'Autonomous terminal & test runs', desc: 'Agents execute build commands, read stack traces, and self-correct failing tests.' },
+          { icon: 'web', title: 'Built-in browser verification', desc: 'Agents inspect rendered pages in a live browser to confirm layout and interactive states work.' },
+          { icon: 'difference', title: 'Inline diff review', desc: 'Review every proposed file change with clear side-by-side diffs before accepting.' }
+        ],
+        tips: [
+          'Write a crisp acceptance checklist in your first prompt ("Must pass pytest and render cleanly at 390px and 1280px").',
+          'Scope each agent task to a clear boundary (e.g., "API routes" vs "Frontend state") to avoid merge conflicts.',
+          'Point the agent to your existing README or test suite so it matches your project conventions.'
+        ],
+        templates: [
+          { title: 'Feature + Test Agent Task', prompt: 'Add rate limiting to /api/search, write 4 unit tests covering burst limits, and run the test suite to verify.' },
+          { title: 'UI Bug Fix & Verify', prompt: 'Fix the mobile navbar overflow on small screens, open the page in the browser inspector, and confirm zero horizontal scroll.' },
+          { title: 'Refactor Legacy Module', prompt: 'Convert utils/parser.js to TypeScript with strict types, keeping all existing exports and passing npm test.' }
+        ],
+        companions: [
+          { id: 'cursor', name: 'Cursor', role: 'AI Code Editor', desc: 'Great for fast inline Tab completions and hands-on line-by-line editing.' },
+          { id: 'stitch', name: 'Google Stitch', role: 'AI UI Design', desc: 'Generate the initial UI HTML and design system before handing off to Antigravity.' },
+          { id: 'gemini', name: 'Gemini', role: 'AI Assistant', desc: 'Brainstorm architecture and research APIs before dispatching IDE agents.' }
+        ]
+      },
+      stitch: {
+        name: 'Google Stitch',
+        category: 'AI UI Design',
+        tier: 'Free',
+        icon: 'design_services',
+        tagline: 'Generate responsive UI screens, design systems, and clean HTML or Figma exports from plain descriptions.',
+        url: 'https://stitch.withgoogle.com',
+        bestFor: 'UI mockups & HTML prototypes',
+        level: 'Beginner to Pro',
+        access: 'Web',
+        pricing: 'Free',
+        features: [
+          { icon: 'palette', title: 'Cohesive Design System generation', desc: 'Builds contrast-checked color palettes, typography scales, and reusable component kits automatically.' },
+          { icon: 'devices', title: 'Mobile & desktop viewports', desc: 'Preview and refine screens across 390px mobile and 1280px desktop frames side-by-side.' },
+          { icon: 'code', title: 'Clean HTML & Tailwind export', desc: 'Inspect or download self-contained HTML and Tailwind config ready for your codebase.' },
+          { icon: 'brush', title: 'Targeted visual edits', desc: 'Select any card, header, or section on the canvas to restyle or restructure it without starting over.' }
+        ],
+        tips: [
+          'Name the exact user goal and core sections in your prompt rather than vague style adjectives.',
+          'Specify the device target ("desktop web dashboard" or "mobile checkout flow") up front.',
+          'Iterate one screen at a time—lock the design system on the first screen before expanding the flow.'
+        ],
+        templates: [
+          { title: 'SaaS Landing Page', prompt: 'Design a clean desktop landing page for an open-source Python study tool with a hero, 3-step workflow, and live code preview.' },
+          { title: 'Mobile Habit Tracker', prompt: 'Create a mobile-first daily coding streak tracker showing today’s LeetCode goal, weekly calendar, and quick-log button.' },
+          { title: 'Interactive Data Table', prompt: 'Build a filterable comparison table for AI models showing context window, pricing per million tokens, and speed.' }
+        ],
+        companions: [
+          { id: 'antigravity', name: 'Google Antigravity', role: 'Agentic IDE', desc: 'Wire your exported Stitch HTML screens into a full-stack backend.' },
+          { id: 'mixboard', name: 'Mixboard', role: 'AI Concept Board', desc: 'Explore moodboards and visual references before designing screens.' },
+          { id: 'canva', name: 'Canva', role: 'Design Suite', desc: 'Create pitch decks and social graphics to launch your prototype.' }
+        ]
+      },
+      opal: {
+        name: 'Google Opal',
+        category: 'No-Code AI Apps',
+        tier: 'Free',
+        icon: 'account_tree',
+        tagline: 'Visual workflow builder from Google Labs for chaining prompts, models, and tools into shareable mini-apps.',
+        url: 'https://opal.google.com',
+        bestFor: 'No-code AI mini-apps',
+        level: 'Beginners & Creators',
+        access: 'Web',
+        pricing: 'Free',
+        features: [
+          { icon: 'schema', title: 'Natural-language to workflow', desc: 'Describe the mini-app you want and Opal wires the input, prompt, and output nodes automatically.' },
+          { icon: 'tune', title: 'Visual step editor', desc: 'Inspect and tweak individual model calls, intermediate variables, and formatting rules.' },
+          { icon: 'share', title: '1-click shareable links', desc: 'Publish your Opal mini-app so classmates, teammates, or clients can run it in their browser.' },
+          { icon: 'perm_media', title: 'Multi-modal inputs', desc: 'Accept text, uploaded files, images, or YouTube links as inputs to your workflow.' }
+        ],
+        tips: [
+          'Break complex tasks into 2–3 small steps (Extract → Analyze → Format) instead of one giant prompt.',
+          'Define strict output formatting on intermediate steps so downstream nodes receive clean data.',
+          'Test with edge-case inputs (empty text, long PDFs) before sharing your app link.'
+        ],
+        templates: [
+          { title: 'YouTube Study Summarizer', prompt: 'Take a YouTube lecture link, extract the 5 main takeaways, and generate 3 flashcard questions.' },
+          { title: 'Resume Bullet Improver', prompt: 'Accept a job description and a draft resume bullet, then output 3 quantified variations tailored to the role.' },
+          { title: 'Daily News Digest', prompt: 'Take 3 pasted tech articles and produce a 150-word morning briefing with action items.' }
+        ],
+        companions: [
+          { id: 'gemini', name: 'Gemini', role: 'AI Assistant', desc: 'Draft and test individual prompts before chaining them in Opal.' },
+          { id: 'pomelli', name: 'Pomelli', role: 'Brand AI Lab', desc: 'Generate on-brand marketing assets for the mini-app you built.' },
+          { id: 'stitch', name: 'Google Stitch', role: 'AI UI Design', desc: 'Design a custom web interface around your AI workflow.' }
+        ]
+      },
+      claude: {
+        name: 'Claude',
+        category: 'AI Assistant',
+        tier: 'Free tier',
+        icon: 'psychology',
+        tagline: 'Thoughtful writing and coding partner featuring live interactive Artifacts for UI, code, and diagrams.',
+        url: 'https://claude.ai',
+        bestFor: 'Clean code & nuanced writing',
+        level: 'Beginner to Pro',
+        access: 'Web, Desktop, iOS',
+        pricing: 'Free + $20/mo Pro',
+        features: [
+          { icon: 'deployed_code', title: 'Live Artifacts preview', desc: 'Renders React components, SVG diagrams, and HTML pages in a dedicated side-by-side preview.' },
+          { icon: 'folder_open', title: 'Projects & custom instructions', desc: 'Group reference docs and style rules into reusable workspaces for ongoing courses or apps.' },
+          { icon: 'edit_note', title: 'Natural, non-robotic prose', desc: 'Strong adherence to tone constraints without repetitive filler phrases.' },
+          { icon: 'terminal', title: 'Deep codebase reasoning', desc: 'Traces multi-file bugs and explains architectural trade-offs clearly.' }
+        ],
+        tips: [
+          'Use XML-like tags (<context>, <rules>, <output>) when giving Claude complex multi-part instructions.',
+          'Ask for an "Artifact" explicitly when you want an interactive calculator, chart, or diagram.',
+          'Give one example of your preferred writing or code style to lock in the tone immediately.'
+        ],
+        templates: [
+          { title: 'Interactive Algorithm Visualizer', prompt: 'Create an interactive Artifact that visualizes Binary Search step-by-step on a sorted array with Next and Reset buttons.' },
+          { title: 'Code Review Checklist', prompt: 'Review this Python function for edge cases, readability, and time complexity. List issues by severity before suggesting edits.' },
+          { title: 'Clear Concept Analogy', prompt: 'Explain how HTTP cookies vs JWT tokens work to a first-year CS student using a real-world analogy and a 4-line diagram.' }
+        ],
+        companions: [
+          { id: 'cursor', name: 'Cursor', role: 'AI Code Editor', desc: 'Use Claude models directly inside your editor for multi-file coding.' },
+          { id: 'gemini', name: 'Gemini', role: 'AI Assistant', desc: 'Compare responses or use Gemini for live web-grounded research.' },
+          { id: 'leetcode', name: 'LeetCode', role: 'Coding Practice', desc: 'Practice the algorithm patterns you visualized with Claude.' }
+        ]
+      },
+      chatgpt: {
+        name: 'ChatGPT',
+        category: 'AI Assistant',
+        tier: 'Free tier',
+        icon: 'chat_bubble',
+        tagline: 'Versatile conversational AI with Canvas editing, voice mode, and interactive Python data analysis.',
+        url: 'https://chatgpt.com',
+        bestFor: 'Everyday Q&A & Canvas drafts',
+        level: 'Beginner to Pro',
+        access: 'Web, Desktop, Mobile',
+        pricing: 'Free + $20/mo Plus',
+        features: [
+          { icon: 'edit_document', title: 'Canvas collaborative editor', desc: 'Highlight specific paragraphs or code blocks to rewrite, debug, or adjust reading level inline.' },
+          { icon: 'analytics', title: 'Built-in Python data sandbox', desc: 'Upload CSV or Excel files to clean data, run regressions, and plot downloadable charts.' },
+          { icon: 'record_voice_over', title: 'Real-time Voice Mode', desc: 'Practice mock interviews, language speaking, or verbal brainstorming hands-free.' },
+          { icon: 'extension', title: 'Custom GPTs library', desc: 'Launch specialized community tutors for math, Python, or exam prep.' }
+        ],
+        tips: [
+          'Open Canvas ("Use Canvas for this") whenever iterating on an essay, cover letter, or Python script.',
+          'For mock interviews, tell ChatGPT to ask one question at a time and wait for your answer.',
+          'Upload sample CSVs and ask it to inspect column types before requesting charts.'
+        ],
+        templates: [
+          { title: 'Mock Technical Interview', prompt: 'Act as a friendly Python interviewer. Ask me one medium data-structures question, wait for my response, and give hints only if I ask.' },
+          { title: 'CSV Data Explorer', prompt: 'Inspect this uploaded CSV, list any missing values or outliers, and generate 2 clear summary charts.' },
+          { title: 'Canvas Essay Polish', prompt: 'Open this draft in Canvas and tighten the introduction to 3 sentences without losing my voice.' }
+        ],
+        companions: [
+          { id: 'learnpython', name: 'Learn Python', role: 'Interactive Course', desc: 'Pair ChatGPT explanations with hands-on browser exercises.' },
+          { id: 'claude', name: 'Claude', role: 'AI Assistant', desc: 'Cross-check code or writing drafts for a second perspective.' },
+          { id: 'discord', name: 'Discord', role: 'Developer Community', desc: 'Share your projects and get feedback from live study groups.' }
+        ]
+      },
+      nemotron: {
+        name: 'NVIDIA Nemotron',
+        category: 'Open AI Model',
+        tier: 'Free API',
+        icon: 'memory',
+        tagline: 'High-throughput open-weights reasoning models hosted on NVIDIA NIM for STEM, code, and agents.',
+        url: 'https://build.nvidia.com',
+        bestFor: 'STEM reasoning & NIM endpoints',
+        level: 'Developers',
+        access: 'Web Playground & API',
+        pricing: 'Free credits + Open weights',
+        features: [
+          { icon: 'speed', title: 'Low-latency NIM inference', desc: 'Test open-weights models instantly in the browser or call OpenAI-compatible API endpoints.' },
+          { icon: 'calculate', title: 'Strong STEM & math reasoning', desc: 'Tuned for multi-step math, scientific reasoning, and structured tool-calling.' },
+          { icon: 'lock_open', title: 'Open-weights & self-hostable', desc: 'Download weights for local or private cloud deployment with enterprise control.' },
+          { icon: 'integration_instructions', title: 'Agentic tool-calling', desc: 'Reliable JSON schema adherence for building automated pipelines.' }
+        ],
+        tips: [
+          'Keep temperature low (0.0–0.2) for deterministic code generation and JSON tool calls.',
+          'Provide explicit JSON schemas in the system prompt when using Nemotron in an agent loop.',
+          'Use the NVIDIA NIM web playground to benchmark latency before integrating the API.'
+        ],
+        templates: [
+          { title: 'Strict JSON Extractor', prompt: 'Extract all function names, parameters, and return types from this Python snippet as valid JSON matching {name, params[], returns}.' },
+          { title: 'Complexity Proof', prompt: 'Prove the time and space complexity of merge sort step-by-step using recurrence relations.' },
+          { title: 'API Router Prompt', prompt: 'Classify the user query into one of [billing, bug_report, feature_request] and output only the category key.' }
+        ],
+        companions: [
+          { id: 'antigravity', name: 'Google Antigravity', role: 'Agentic IDE', desc: 'Integrate NIM API endpoints into your backend services.' },
+          { id: 'cursor', name: 'Cursor', role: 'AI Code Editor', desc: 'Write and test Python SDK calls to NVIDIA NIM.' },
+          { id: 'leetcode', name: 'LeetCode', role: 'Coding Practice', desc: 'Verify algorithm proofs and runtime optimizations.' }
+        ],
+        models: [
+          { name: 'NVIDIA Nemotron 3.5 Super', spec: '120B-A12B · Multimodal', desc: 'Hybrid Mamba-Transformer MoE with 1M context for complex coding, vision, and agentic workflows.' },
+          { name: 'NVIDIA Nemotron 3.5 Lite', spec: '30B-A3B · Fast Reasoning', desc: 'High-throughput distilled MoE model built for low-latency STEM reasoning and tool calling.' },
+          { name: 'NVIDIA Nemotron 3 Nano', spec: '4B / 30B · Edge & Local', desc: 'Compact open-weights model designed to run locally on laptops and specialized sub-agents.' }
+        ]
+      }
+    };
+
+    const TOOL_MODELS_BY_ID = {
+      gemini: [
+        { name: 'Gemini 2.5 Pro', spec: '1M+ ctx · Flagship', desc: 'Deep coding, multimodal reasoning, and long-document synthesis.' },
+        { name: 'Gemini 2.5 Flash', spec: 'Low latency · Multimodal', desc: 'Fast everyday reasoning, web grounding, and Colab code generation.' },
+        { name: 'Gemini 2.5 Flash-Lite', spec: 'Ultra-fast · High volume', desc: 'Lightweight tier for quick summaries, classification, and study drills.' }
+      ],
+      antigravity: [
+        { name: 'Gemini 2.5 Pro (Agentic)', spec: 'Autonomous · Multi-file', desc: 'Plans tasks, edits codebases, runs terminal tests, and verifies in browser.' },
+        { name: 'Claude Sonnet 4', spec: 'Code & Refactor', desc: 'Precision multi-file edits and architectural reasoning inside Mission Control.' },
+        { name: 'Parallel Agent Swarm', spec: 'Multi-Agent · Verified', desc: 'Dispatches concurrent backend, frontend, and test agents with inline diffs.' }
+      ],
+      stitch: [
+        { name: 'Gemini UI Design Engine', spec: 'HTML + Tailwind', desc: 'Generates responsive screens, design tokens, and interactive prototypes from prompts.' },
+        { name: 'Design System Compiler', spec: 'Color & Type Tokens', desc: 'Builds contrast-checked palettes, typography scales, and reusable component kits.' },
+        { name: 'Figma & Code Exporter', spec: 'ZIP / Figma / AI Studio', desc: 'Exports clean self-contained HTML or structured Figma layers.' }
+      ],
+      opal: [
+        { name: 'Gemini 2.5 Flash', spec: 'Workflow Default', desc: 'Fast prompt-chaining node for extracting, summarizing, and formatting.' },
+        { name: 'Gemini 2.5 Pro', spec: 'Complex Reasoning', desc: 'Deep analysis step for multi-document or structured JSON workflows.' },
+        { name: 'Imagen & Media Nodes', spec: 'Multimodal I/O', desc: 'Accepts YouTube links, PDFs, and images inside shareable mini-apps.' }
+      ],
+      claude: [
+        { name: 'Claude Opus 4', spec: 'Flagship · Deep Code', desc: 'Top-tier reasoning for complex software architecture and nuanced writing.' },
+        { name: 'Claude Sonnet 4', spec: 'Balanced · Artifacts', desc: 'Fast everyday coding, interactive HTML/React Artifacts, and prose.' },
+        { name: 'Claude Haiku 3.5', spec: 'Instant · Lightweight', desc: 'Near-instant responses for quick Q&A, linting, and drafting.' }
+      ],
+      chatgpt: [
+        { name: 'GPT-5', spec: 'Flagship · Unified', desc: 'Adaptive reasoning across coding, Canvas editing, and multimodal analysis.' },
+        { name: 'GPT-4o', spec: 'Real-time · Voice & Vision', desc: 'Fast conversational assistant with live Voice Mode and image understanding.' },
+        { name: 'o3 / o4-mini', spec: 'Deep STEM Reasoning', desc: 'Step-by-step chain-of-thought models for math, algorithms, and data.' }
+      ]
+    };
+
+    const TOOL_LOGOS = {
+      gemini: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true"><defs><linearGradient id="g-gem" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path fill="url(#g-gem)" d="M12 2C12.7 7.1 16.9 11.3 22 12c-5.1.7-9.3 4.9-10 10-.7-5.1-4.9-9.3-10-10 5.1-.7 9.3-4.9 10-10Z"/></svg>' },
+      chatgpt: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="#10A37F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7A4.5 4.5 0 0 1 20 10a4.5 4.5 0 0 1-1.6 3.5A4.5 4.5 0 0 1 16.5 21a4.5 4.5 0 0 1-4.5-2.2A4.5 4.5 0 0 1 7.5 21a4.5 4.5 0 0 1-1.9-7.5A4.5 4.5 0 0 1 4 10a4.5 4.5 0 0 1 3.9-4.3A4.5 4.5 0 0 1 12 3Z"/><circle cx="12" cy="12" r="2.2"/></svg>' },
+      claude: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4M8.5 3.8l7 16.4M15.5 3.8l-7 16.4M3.8 8.5l16.4 7M3.8 15.5l16.4-7"/></svg>' },
+      nemotron: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="#76B900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.8-4.2 6.4-6 10.5-6 3.6 0 6.5 2.4 6.5 6s-2.9 6-6.5 6c-3 0-5.4-1.6-6.3-4.2"/><path d="M7.5 12c1.2-2.1 3.2-3.2 5.6-3.2 2 0 3.4 1.3 3.4 3.2s-1.4 3.2-3.4 3.2c-1.5 0-2.6-.8-3-2"/></svg>' },
+      notebooklm: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#1A73E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M10 18a2 2 0 0 1 4 0"/></svg>' },
+      antigravity: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#1A73E8" d="M12 3 5 20l7-4 7 4-7-17Z"/><path stroke="#00ACC1" d="M4 14c3.5-2.5 12.5-2.5 16 0"/></svg>' },
+      cursor: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><polygon fill="#18181B" stroke="#18181B" points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path stroke="#FFFFFF" d="M12 22V12l9-5M12 12 3 7"/></svg>' },
+      stitch: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#4F46E5" d="M4 8c4-4 12-4 16 0M4 16c4 4 12 4 16 0"/><path stroke="#06B6D4" d="M7 5v14M12 4v16M17 5v14"/></svg>' },
+      opal: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><polygon stroke="#8B5CF6" fill="#EDE9FE" points="12 2 20 8 17 19 7 19 4 8 12 2"/><polygon stroke="#EC4899" fill="#06B6D4" fill-opacity="0.25" points="12 7 16 11 12 16 8 11 12 7"/></svg>' },
+      canva: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><defs><linearGradient id="g-canva" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00C4CC"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="12" cy="12" r="9.5" fill="url(#g-canva)"/><path d="M15.2 9.2a4.3 4.3 0 1 0 0 5.6" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></svg>' },
+      pomelli: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#E91E63" d="M6 19V5h6a4 4 0 0 1 0 8H6"/><circle cx="17.5" cy="16.5" r="2.5" fill="#FF7043" stroke="#FF7043"/></svg>' },
+      mixboard: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#4285F4"/><rect x="13" y="3" width="8" height="5" rx="1.5" fill="#FBBC04"/><rect x="13" y="10" width="8" height="11" rx="2" fill="#34A853"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#EA4335"/></svg>' },
+      leetcode: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#FFA116" d="M14.5 4.5 7 12l7.5 7.5"/><path stroke="#262626" d="M10.5 14.5h8"/></svg>' },
+      codewars: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#B1361E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 2.5 3 6.5 0 9-3-2.5-3-6.5 0-9ZM12 12c2.5-3 6.5-3 9 0-2.5 3-6.5 3-9 0ZM12 12c3 2.5 3 6.5 0 9-3-2.5-3-6.5 0-9ZM12 12c-2.5 3-6.5 3-9 0 2.5-3 6.5-3 9 0Z"/></svg>' },
+      learnpython: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path fill="#3776AB" d="M12 3h3a3 3 0 0 1 3 3v3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h3Z"/><path fill="#FFD43B" d="M12 21H9a3 3 0 0 1-3-3v-3h9a3 3 0 0 1 3 3 3 3 0 0 1-3 3h-3Z"/><circle cx="9.5" cy="6" r=".9" fill="#FFFFFF"/><circle cx="14.5" cy="18" r=".9" fill="#1E293B"/></svg>' },
+      discord: { tone: 'bg-light-surface-container-lowest/95', svg: '<svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path fill="#5865F2" d="M8.5 6.5c2.2-.7 4.8-.7 7 0l2.5 2c1.2 2.8 1.4 5.8.4 8.5l-3 1.5-1.2-1.8a7.5 7.5 0 0 1-4.4 0L8.6 18.5l-3-1.5c-1-2.7-.8-5.7.4-8.5l2.5-2Z"/><circle cx="9.5" cy="12" r="1.2" fill="#FFFFFF"/><circle cx="14.5" cy="12" r="1.2" fill="#FFFFFF"/></svg>' }
+    };
+
+    function getToolLogo(id) {
+      return TOOL_LOGOS[id] || { tone: 'bg-light-surface-container/90 text-light-primary', svg: '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">apps</span>' };
+    }
+
+    function renderToolDetail(toolId) {
+      const tool = TOOL_DETAILS[toolId] || TOOL_DETAILS.gemini;
+      const heroLogo = getToolLogo(toolId);
+
+      document.getElementById('crumb-category').textContent = tool.category;
+      document.getElementById('crumb-name').textContent = tool.name;
+      const iconBox = document.getElementById('tool-icon-box');
+      iconBox.className = `w-14 h-14 rounded-lg ${heroLogo.tone} border border-light-outline-variant/40 flex items-center justify-center shrink-0`;
+      iconBox.innerHTML = heroLogo.svg;
+      document.getElementById('tool-title').textContent = tool.name;
+      document.getElementById('tool-tier-pill').textContent = tool.tier;
+      document.getElementById('tool-tagline').textContent = tool.tagline;
+      document.getElementById('primary-launch-label').textContent = `Try ${tool.name} now`;
+      document.getElementById('primary-launch-btn').href = tool.url;
+      document.getElementById('header-launch-btn').href = tool.url;
+
+      document.getElementById('attr-bestfor').textContent = tool.bestFor;
+      document.getElementById('attr-level').textContent = tool.level;
+      document.getElementById('attr-access').textContent = tool.access;
+      document.getElementById('attr-pricing').textContent = tool.pricing;
+
+      // Available Models
+      const models = tool.models || TOOL_MODELS_BY_ID[toolId] || [];
+      const modelsGrid = document.getElementById('tool-models-grid');
+      const modelsCount = document.getElementById('models-count');
+      if (modelsCount) modelsCount.textContent = `${models.length} models`;
+      if (modelsGrid) {
+        modelsGrid.innerHTML = '';
+        models.forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'p-gutter-md rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 flex flex-col gap-1';
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-xs flex-wrap">
+              <span class="font-headline text-title-md text-light-on-surface">${m.name}</span>
+              <span class="font-mono text-label-sm text-light-primary">${m.spec}</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${m.desc}</p>
+          `;
+          modelsGrid.appendChild(item);
+        });
+      }
+
+      // Active switcher styling
+      document.querySelectorAll('.tool-switch').forEach(btn => {
+        const active = btn.getAttribute('data-tool-id') === toolId;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'tool-switch px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change'
+          : 'tool-switch px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change';
+      });
+
+      // Features
+      const featuresEl = document.getElementById('features-list');
+      featuresEl.innerHTML = '';
+      tool.features.forEach(f => {
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-elevated');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'elevated');
+        card.className = 'p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex items-start gap-gutter-md';
+        card.innerHTML = `
+          <div class="w-10 h-10 rounded-lg bg-light-surface-container/90 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">${f.icon}</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">${f.title}</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">${f.desc}</p>
+          </div>
+        `;
+        featuresEl.appendChild(card);
+      });
+
+      // Prompt Tips
+      const tipsEl = document.getElementById('tips-list');
+      tipsEl.innerHTML = '';
+      tool.tips.forEach(tip => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant';
+        li.innerHTML = `
+          <span class="material-symbols-outlined text-light-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span class="text-pretty">${tip}</span>
+        `;
+        tipsEl.appendChild(li);
+      });
+
+      // Prompt Templates
+      const templatesEl = document.getElementById('templates-list');
+      templatesEl.innerHTML = '';
+      tool.templates.forEach((tpl, idx) => {
+        const box = document.createElement('article');
+        box.setAttribute('data-component-id', 'card-action');
+        box.setAttribute('data-component-type', 'card');
+        box.setAttribute('data-component-variant', 'action');
+        box.className = 'p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-gutter-sm';
+        box.innerHTML = `
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">${tpl.title}</h4>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-copy-idx="${idx}" class="copy-tpl-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-md">Copy</span>
+              </button>
+              <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Open</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </header>
+          <p class="font-mono text-mono-md text-light-on-surface bg-light-surface-container-low/80 p-gutter-md rounded-lg border border-light-outline-variant/60">"${tpl.prompt}"</p>
+        `;
+        templatesEl.appendChild(box);
+      });
+
+      // Companion Tools
+      const compEl = document.getElementById('companions-grid');
+      compEl.innerHTML = '';
+      tool.companions.forEach(c => {
+        const cLogo = getToolLogo(c.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('data-component-id', 'card-interactive-2');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'interactive');
+        card.className = 'companion-card h-full text-left p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 hover:border-light-primary flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+        card.setAttribute('data-target-id', c.id);
+        card.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-9 h-9 rounded-lg ${cLogo.tone} border border-light-outline-variant/40 flex items-center justify-center shrink-0">
+                  ${cLogo.svg}
+                </div>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface truncate">${c.name}</span>
+              </div>
+              <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">${c.role}</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">${c.desc}</p>
+          </div>
+        `;
+        compEl.appendChild(card);
+      });
+    }
+
+    let activeToolId = 'gemini';
+
+    document.querySelectorAll('.tool-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeToolId = btn.getAttribute('data-tool-id');
+        renderToolDetail(activeToolId);
+      });
+    });
+
+    document.getElementById('templates-list').addEventListener('click', e => {
+      const btn = e.target.closest('.copy-tpl-btn');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-copy-idx'));
+      const prompt = TOOL_DETAILS[activeToolId].templates[idx].prompt;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(prompt).catch(() => {});
+      }
+      const labelSpan = btn.querySelector('span[data-design-text-token="label-md"]');
+      labelSpan.textContent = 'Copied!';
+      setTimeout(() => { labelSpan.textContent = 'Copy'; }, 1500);
+    });
+
+    document.getElementById('companions-grid').addEventListener('click', e => {
+      const card = e.target.closest('.companion-card');
+      if (!card) return;
+      const targetId = card.getAttribute('data-target-id');
+      if (TOOL_DETAILS[targetId]) {
+        activeToolId = targetId;
+        renderToolDetail(activeToolId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    const bookmarkBtn = document.getElementById('bookmark-btn');
+    let saved = false;
+    bookmarkBtn.addEventListener('click', () => {
+      saved = !saved;
+      document.getElementById('bookmark-label').textContent = saved ? 'Saved' : 'Save to stack';
+    });
+
+    renderToolDetail(activeToolId);
+
+    // Floating Quick-Navigation Menu
+    (function () {
+      const toggleBtn = document.getElementById('fab-toggle-btn');
+      const toggleIcon = document.getElementById('fab-toggle-icon');
+      const menu = document.getElementById('fab-menu');
+      const container = document.getElementById('fab-container');
+      const topBtn = document.getElementById('fab-top-btn');
+      if (!toggleBtn || !menu) return;
+
+      function setOpen(open) {
+        menu.hidden = !open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleIcon.textContent = open ? 'close' : 'menu';
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(menu.hidden);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !container.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+      });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setOpen(false);
+        });
+      }
+
+      const frostSlider = document.getElementById('glass-frost-slider');
+      const frostValue = document.getElementById('glass-frost-value');
+      function applyFrost(val) {
+        const pct = Math.min(90, Math.max(45, Number(val) || 68));
+        document.documentElement.style.setProperty('--glass-alpha', (pct / 100).toFixed(2));
+        document.documentElement.style.setProperty('--glass-blur', Math.round(14 + ((90 - pct) / 45) * 18) + 'px');
+        if (frostSlider) frostSlider.value = String(pct);
+        if (frostValue) frostValue.textContent = pct + '%';
+      }
+      try {
+        const savedFrost = localStorage.getItem('trystack_glass_frost');
+        if (savedFrost) applyFrost(savedFrost);
+      } catch (e) {}
+      if (frostSlider) {
+        frostSlider.addEventListener('input', (e) => {
+          applyFrost(e.target.value);
+          try { localStorage.setItem('trystack_glass_frost', e.target.value); } catch (err) {}
+        });
+      }
+    })();
+
+    (function () {
+      const navTabs = document.querySelectorAll('.primary-nav-tab');
+      const ACTIVE = 'primary-nav-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change ease-state-change';
+      const INACTIVE = 'primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change';
+      navTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          navTabs.forEach(t => {
+            const active = t === tab;
+            t.className = active ? ACTIVE : INACTIVE;
+            if (active) t.setAttribute('aria-current', 'page');
+            else t.removeAttribute('aria-current');
+          });
+        });
+      });
+    })();
+
+    // Theme Mode Toggle (Light / Dark / System)
+    (function () {
+      const STORAGE_KEY = 'trystack_theme_mode';
+      const MODES = ['system', 'light', 'dark'];
+      const META = {
+        system: { label: 'System', icon: 'contrast' },
+        light: { label: 'Light', icon: 'light_mode' },
+        dark: { label: 'Dark', icon: 'dark_mode' }
+      };
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      const toggleIcon = document.getElementById('theme-toggle-icon');
+      const toggleLabel = document.getElementById('theme-toggle-label');
+      const fabVal = document.getElementById('fab-theme-value');
+      const modeBtns = document.querySelectorAll('.theme-mode-btn');
+
+      let currentMode = 'system';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && MODES.includes(saved)) currentMode = saved;
+      } catch (e) {}
+
+      function applyTheme(mode) {
+        currentMode = MODES.includes(mode) ? mode : 'system';
+        const isDark = currentMode === 'dark' || (currentMode === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        const info = META[currentMode];
+        if (toggleIcon) toggleIcon.textContent = info.icon;
+        if (toggleLabel) toggleLabel.textContent = info.label;
+        if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Theme: ' + info.label);
+        if (fabVal) fabVal.textContent = info.label;
+        modeBtns.forEach(btn => {
+          const active = btn.getAttribute('data-theme-mode') === currentMode;
+          btn.className = active
+            ? 'theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm bg-light-surface-container-lowest text-light-primary shadow-sm transition-colors'
+            : 'theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors';
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const next = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+          try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-theme-mode');
+          try { localStorage.setItem(STORAGE_KEY, m); } catch (e) {}
+          applyTheme(m);
+        });
+      });
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', () => { if (currentMode === 'system') applyTheme('system'); });
+      }
+      applyTheme(currentMode);
+    })();
+  </script>
+
+
+</body></html>

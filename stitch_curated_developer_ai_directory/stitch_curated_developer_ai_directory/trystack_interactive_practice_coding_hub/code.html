@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TryStack — Interactive Practice &amp; Coding Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#145DA0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A2F5C',
+        'light-on-primary-container': '#DDF4FF',
+        'light-secondary': '#0A2F5C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#2E8BC0',
+        'light-on-secondary-container': '#071B3A',
+        'light-tertiary': '#0E5A7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2E8BC0',
+        'light-on-tertiary-container': '#DDF4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2FAFF',
+        'light-on-background': '#071B3A',
+        'light-surface': '#F2FAFF',
+        'light-surface-dim': '#B8E3FA',
+        'light-surface-bright': '#F5FBFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#DDF4FF',
+        'light-surface-container': '#CBEBFF',
+        'light-surface-container-high': '#B8E3FA',
+        'light-surface-container-highest': '#A3DAF5',
+        'light-on-surface': '#071B3A',
+        'light-surface-variant': '#CBEBFF',
+        'light-on-surface-variant': '#234166',
+        'light-outline': '#4D7096',
+        'light-outline-variant': '#9AC9E3',
+        'light-inverse-surface': '#071B3A',
+        'light-inverse-on-surface': '#DDF4FF',
+        'light-inverse-primary': '#7BC7E8',
+        'dark-primary': '#7BC7E8',
+        'dark-on-primary': '#071B3A',
+        'dark-primary-container': '#145DA0',
+        'dark-on-primary-container': '#DDF4FF',
+        'dark-secondary': '#7BC7E8',
+        'dark-on-secondary': '#071B3A',
+        'dark-secondary-container': '#2E8BC0',
+        'dark-on-secondary-container': '#DDF4FF',
+        'dark-tertiary': '#7BC7E8',
+        'dark-on-tertiary': '#071B3A',
+        'dark-tertiary-container': '#145DA0',
+        'dark-on-tertiary-container': '#DDF4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#071B3A',
+        'dark-on-background': '#DDF4FF',
+        'dark-surface': '#071B3A',
+        'dark-surface-dim': '#05142C',
+        'dark-surface-bright': '#145DA0',
+        'dark-surface-container-lowest': '#05142C',
+        'dark-surface-container-low': '#0A2F5C',
+        'dark-surface-container': '#0E3A70',
+        'dark-surface-container-high': '#145DA0',
+        'dark-surface-container-highest': '#2E8BC0',
+        'dark-on-surface': '#DDF4FF',
+        'dark-surface-variant': '#0A2F5C',
+        'dark-on-surface-variant': '#7BC7E8',
+        'dark-outline': '#2E8BC0',
+        'dark-outline-variant': '#145DA0',
+        'dark-inverse-surface': '#DDF4FF',
+        'dark-inverse-on-surface': '#071B3A',
+        'dark-inverse-primary': '#145DA0',
+        'macos-close': '#FF5F57',
+        'macos-minimize': '#FEBC2E',
+        'macos-maximize': '#28C840',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body {
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: optimizeLegibility;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :root {
+      --glass-alpha: 0.68;
+      --glass-blur: 24px;
+    }
+    .macos-liquid-bg {
+      background-color: #EBF7FF;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(20, 93, 160, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(46, 139, 192, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 52% 84%, rgba(123, 199, 232, 0.34) 0%, transparent 50%),
+        linear-gradient(180deg, #F5FBFF 0%, #DDF4FF 100%);
+      background-attachment: fixed;
+    }
+    .glass-panel {
+      isolation: isolate;
+      background: rgba(245, 251, 255, var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(123, 199, 232, 0.32), 0 12px 32px -12px rgba(7, 27, 58, 0.14);
+    }
+    .glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(20, 93, 160, 0.32), rgba(46, 139, 192, 0.35), rgba(123, 199, 232, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 2px rgba(7, 27, 58, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+    .glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #145DA0;
+      box-shadow: 0 2px 8px rgba(20, 93, 160, 0.32), inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+    }
+    .glass-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #145DA0;
+      box-shadow: 0 2px 8px rgba(20, 93, 160, 0.32), inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+    }
+    html.dark .macos-liquid-bg {
+      background-color: #071B3A;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(20, 93, 160, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(46, 139, 192, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 52% 84%, rgba(123, 199, 232, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #071B3A 0%, #0A2F5C 100%);
+      color: #DDF4FF;
+    }
+    html.dark .glass-panel {
+      background: rgba(10, 47, 92, var(--glass-alpha));
+      box-shadow: inset 0 1px 0 rgba(123, 199, 232, 0.28), inset 0 -1px 0 rgba(7, 27, 58, 0.65), 0 14px 34px -12px rgba(3, 12, 28, 0.55);
+    }
+    html.dark .text-light-on-surface { color: #F0F9FF !important; }
+    html.dark .text-light-on-surface-variant { color: #B8E3FA !important; }
+    html.dark .text-light-primary { color: #7BC7E8 !important; }
+    html.dark .text-light-secondary { color: #7BC7E8 !important; }
+    html.dark .bg-light-primary { background-color: #2E8BC0 !important; color: #FFFFFF !important; }
+    html.dark .bg-light-secondary { background-color: #145DA0 !important; color: #FFFFFF !important; }
+    html.dark .bg-light-surface-container-lowest,
+    html.dark .bg-light-surface-container-lowest\/90 { background-color: rgba(10, 47, 92, 0.92) !important; }
+    html.dark .bg-light-surface-container-lowest\/95 { background-color: rgba(221, 244, 255, 0.92) !important; }
+    html.dark .bg-light-surface-container-low,
+    html.dark .bg-light-surface-container-low\/85,
+    html.dark .bg-light-surface-container-low\/80,
+    html.dark .bg-light-surface-container-low\/75 { background-color: rgba(7, 27, 58, 0.72) !important; }
+    html.dark .bg-light-surface-container,
+    html.dark .bg-light-surface-container\/90 { background-color: rgba(20, 93, 160, 0.45) !important; }
+    html.dark .bg-light-surface-variant { background-color: rgba(20, 93, 160, 0.55) !important; }
+    html.dark .border-light-outline-variant,
+    html.dark .border-light-outline-variant\/60,
+    html.dark .border-light-outline-variant\/50,
+    html.dark .border-light-outline-variant\/40 { border-color: rgba(123, 199, 232, 0.28) !important; }
+    html.dark .border-light-primary { border-color: #7BC7E8 !important; }
+  </style>
+</head>
+<body class="macos-liquid-bg text-light-on-surface font-body subpixel-antialiased">
+
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- macOS Liquid Glass Top Window Toolbar -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md sm:gap-gutter-lg">
+          <div class="hidden sm:flex items-center gap-1.5 pr-gutter-xs" aria-hidden="true">
+            <span class="w-3 h-3 rounded-full bg-macos-close ring-1 ring-black/10"></span>
+            <span class="w-3 h-3 rounded-full bg-macos-minimize ring-1 ring-black/10"></span>
+            <span class="w-3 h-3 rounded-full bg-macos-maximize ring-1 ring-black/10"></span>
+          </div>
+
+          <a href="../trystack-directory/TryStackDirectory.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+            </span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">TryStack</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low/85 border border-light-outline-variant/50">
+            <a href="../trystack-directory/TryStackDirectory.html" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change">Directory</a>
+            <a href="../category-browse/CategoryBrowse.html" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change">Categories</a>
+            <a href="#practice-top" aria-current="page" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change ease-state-change">Practice Hub</a>
+            <a href="../bookmarks/Bookmarks.html" class="primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change">Saved</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Theme: System" title="Switch theme (Light / Dark / System)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">contrast</span>
+            <span id="theme-toggle-label" class="hidden sm:inline">System</span>
+          </button>
+
+          <a href="../bookmarks/Bookmarks.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-label-lg hidden sm:inline-block" aria-hidden="true">bookmarks</span>
+            <span data-design-text-token="label-md">Saved stack</span>
+          </a>
+
+          <a href="https://www.learnpython.org" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-label-lg hidden sm:inline-block" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-md">Start Python</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="practice-top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Hero Banner -->
+      <section aria-labelledby="practice-heading" class="p-gutter-xl rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-prose">
+          <h1 id="practice-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Interactive coding &amp; practice hub
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Warm up with Python exercises right here, check off your 3-stage learning path, and jump into Learn Python, Codewars, LeetCode, or Discord study groups.
+          </p>
+        </div>
+
+        <div class="p-gutter-md rounded-lg glass-panel border border-light-outline-variant/60 flex items-center gap-gutter-lg shrink-0">
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Track progress</span>
+            <span id="track-progress-text" class="font-headline text-headline-md text-light-primary tabular-nums">1 / 3 steps</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Warmups solved</span>
+            <span id="solved-count-text" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Python & Algorithm Warmup Sandbox -->
+      <section aria-labelledby="sandbox-heading" class="p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="sandbox-heading" class="font-headline text-headline-md text-light-on-surface">Python &amp; algorithm warmup</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Pick a challenge, inspect the starter code, run the test suite, or reveal an AI tutor hint.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Coding challenges">
+            <button type="button" data-ch-idx="0" aria-pressed="true" class="ch-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">1. List Filter (Python)</button>
+            <button type="button" data-ch-idx="1" aria-pressed="false" class="ch-tab px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">2. Two Sum (LeetCode)</button>
+            <button type="button" data-ch-idx="2" aria-pressed="false" class="ch-tab px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">3. Vowel Count (Kata)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Problem Description & Hint -->
+          <div class="lg:col-span-5 p-gutter-lg rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <h3 id="ch-title" class="font-headline text-title-lg text-light-on-surface">Filter Even Squares</h3>
+                <span id="ch-diff" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-mono text-label-sm">Beginner</span>
+              </div>
+              <p id="ch-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Given a list of integers, return a new list containing the square of each even number using a Python list comprehension.
+              </p>
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant/60">
+                <p id="ch-example" class="font-mono text-mono-md text-light-on-surface">Input: [1, 2, 3, 4] → Output: [4, 16]</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button id="toggle-hint-btn" type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface border border-light-outline-variant/60 hover:border-light-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-light-secondary text-label-lg" aria-hidden="true">tips_and_updates</span>
+                <span>Show AI tutor hint</span>
+              </button>
+              <p id="ch-hint" hidden class="p-gutter-md rounded-md bg-light-surface-container-lowest/90 border border-light-secondary font-body text-body-md text-light-on-surface">
+                Use <code>[n * n for n in nums if n % 2 == 0]</code> to filter and transform in one pass.
+              </p>
+            </div>
+          </div>
+
+          <!-- Code Editor & Test Output -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-light-inverse-surface text-light-inverse-on-surface flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex items-center justify-between border-b border-light-outline pb-gutter-xs">
+                <span class="font-mono text-label-sm">solution.py</span>
+                <span class="font-mono text-label-sm">Python 3.12</span>
+              </div>
+              <textarea id="code-editor" aria-label="Python code editor" rows="6" class="w-full bg-transparent border-0 focus:ring-0 font-mono text-mono-md text-light-inverse-on-surface resize-none p-0"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <button id="run-tests-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-md">Run tests</span>
+                </button>
+                <a id="ch-external-link" href="https://www.learnpython.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full glass-panel text-light-on-surface border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>Open full platform</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+              <span id="test-status" class="font-mono text-label-sm text-light-on-surface-variant">Ready to run 3 test cases</span>
+            </div>
+
+            <div id="test-output" hidden class="p-gutter-md rounded-lg bg-light-surface-container-low/80 border border-light-primary flex flex-col gap-gutter-xs">
+              <span class="font-headline text-label-lg text-light-primary">All 3 test cases passed</span>
+              <p id="test-details" class="font-mono text-mono-md text-light-on-surface-variant">Case 1: OK · Case 2: OK · Case 3: OK (0.04ms)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step Guided Practice Path + Platforms -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Guided Checklist -->
+        <section aria-labelledby="roadmap-heading" class="lg:col-span-5 p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <h2 id="roadmap-heading" class="font-headline text-headline-md text-light-on-surface">3-step coding roadmap</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Check off each stage as you build momentum.</p>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="p-gutter-md rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="roadmap-check rounded-sm text-light-primary focus:ring-light-primary shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface">1. Learn Python syntax</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Complete loops, lists, and functions on Learn Python.</span>
+              </div>
+            </label>
+
+            <label class="p-gutter-md rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" class="roadmap-check rounded-sm text-light-primary focus:ring-light-primary shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface">2. Daily katas on Codewars</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Solve 5 level-8/7 katas and read top peer solutions.</span>
+              </div>
+            </label>
+
+            <label class="p-gutter-md rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" class="roadmap-check rounded-sm text-light-primary focus:ring-light-primary shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface">3. Interview prep on LeetCode</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Tackle Blind 75 arrays &amp; hash maps with Claude or Gemini hints.</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Practice & Community Platforms -->
+        <section aria-labelledby="platforms-heading" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 id="platforms-heading" class="font-headline text-headline-md text-light-on-surface">Practice &amp; study platforms</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <article class="h-full p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-surface-container-lowest/95 border border-light-outline-variant/40 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path fill="#3776AB" d="M12 3h3a3 3 0 0 1 3 3v3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h3Z"></path><path fill="#FFD43B" d="M12 21H9a3 3 0 0 1-3-3v-3h9a3 3 0 0 1 3 3 3 3 0 0 1-3 3h-3Z"></path><circle cx="9.5" cy="6" r=".9" fill="#FFFFFF"></circle><circle cx="14.5" cy="18" r=".9" fill="#1E293B"></circle></svg>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Learn Python</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">Interactive browser tutorials from variables to list comprehensions—zero install.</p>
+              </div>
+              <a href="https://www.learnpython.org" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                <span>Start lesson</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-surface-container-lowest/95 border border-light-outline-variant/40 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#B1361E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 2.5 3 6.5 0 9-3-2.5-3-6.5 0-9ZM12 12c2.5-3 6.5-3 9 0-2.5 3-6.5 3-9 0ZM12 12c3 2.5 3 6.5 0 9-3-2.5-3-6.5 0-9ZM12 12c-2.5 3-6.5 3-9 0 2.5-3 6.5-3 9 0Z"></path></svg>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Codewars</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">Rank up through short coding katas and compare idiomatic solutions with peers.</p>
+              </div>
+              <a href="https://www.codewars.com" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                <span>Train katas</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-surface-container-lowest/95 border border-light-outline-variant/40 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#FFA116" d="M14.5 4.5 7 12l7.5 7.5"></path><path stroke="#262626" d="M10.5 14.5h8"></path></svg>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">LeetCode</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">Master data structures, algorithms, and company interview sets with timed contests.</p>
+              </div>
+              <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                <span>Solve problems</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-surface-container-lowest/95 border border-light-outline-variant/40 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path fill="#5865F2" d="M8.5 6.5c2.2-.7 4.8-.7 7 0l2.5 2c1.2 2.8 1.4 5.8.4 8.5l-3 1.5-1.2-1.8a7.5 7.5 0 0 1-4.4 0L8.6 18.5l-3-1.5c-1-2.7-.8-5.7.4-8.5l2.5-2Z"></path><circle cx="9.5" cy="12" r="1.2" fill="#FFFFFF"></circle><circle cx="14.5" cy="12" r="1.2" fill="#FFFFFF"></circle></svg>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">Discord Study Rooms</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">Join Python and AI builder servers for live code reviews, pairing, and Q&amp;A.</p>
+              </div>
+              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                <span>Join community</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/60 glass-panel mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant">TryStack — Curated directory of AI tools, coding practice, and learning communities.</p>
+        <div class="flex items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+          <span>24 platforms indexed</span>
+          <span>·</span>
+          <span>Updated Dec 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Quick-Navigation Menu -->
+    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-gutter-sm">
+      <div id="fab-menu" hidden role="menu" aria-label="Quick navigation" class="w-64 p-gutter-sm rounded-xl glass-panel border border-light-outline-variant/60 flex flex-col gap-1">
+        <div class="px-gutter-sm py-gutter-xs font-mono text-label-sm text-light-on-surface-variant">Quick Navigation</div>
+        <a href="../trystack-directory/TryStackDirectory.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">apps</span>
+          <span>Directory</span>
+        </a>
+        <a href="../tool-detail/ToolDetail.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+          <span>AI Tool Detail</span>
+        </a>
+        <a href="../category-browse/CategoryBrowse.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">filter_list</span>
+          <span>Category Browse</span>
+        </a>
+        <a href="./PracticeHub.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg bg-light-surface-container/90 text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">code</span>
+          <span>Practice &amp; Coding Hub</span>
+        </a>
+        <a href="../bookmarks/Bookmarks.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bookmarks</span>
+          <span>Saved Bookmarks</span>
+        </a>
+        <div class="border-t border-light-outline-variant/60 my-1"></div>
+        <div class="px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Theme</span>
+            <span id="fab-theme-value" class="font-mono text-label-sm text-light-primary">System</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/50" role="group" aria-label="Theme mode">
+            <button type="button" data-theme-mode="light" class="theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Light</button>
+            <button type="button" data-theme-mode="dark" class="theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Dark</button>
+            <button type="button" data-theme-mode="system" class="theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm bg-light-surface-container-lowest text-light-primary shadow-sm transition-colors">System</button>
+          </div>
+        </div>
+        <div class="px-gutter-sm py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <label for="glass-frost-slider" class="font-mono text-label-sm text-light-on-surface-variant">Glass Frost</label>
+            <span id="glass-frost-value" class="font-mono text-label-sm text-light-primary tabular-nums">68%</span>
+          </div>
+          <input id="glass-frost-slider" type="range" min="45" max="90" value="68" aria-label="Adjust glass frost intensity" class="glass-slider w-full">
+        </div>
+        <div class="border-t border-light-outline-variant/60 my-1"></div>
+        <button id="fab-top-btn" type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low/80 font-label text-label-md text-left transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span>
+          <span>Back to top</span>
+        </button>
+      </div>
+      <button id="fab-toggle-btn" type="button" aria-expanded="false" aria-controls="fab-menu" aria-label="Open quick navigation menu" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container border border-light-outline-variant/40 flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+        <span id="fab-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const CHALLENGES = [
+      {
+        title: 'Filter Even Squares',
+        diff: 'Beginner',
+        desc: 'Given a list of integers, return a new list containing the square of each even number using a Python list comprehension.',
+        example: 'Input: [1, 2, 3, 4] → Output: [4, 16]',
+        hint: 'Use [n * n for n in nums if n % 2 == 0] to filter and transform in one pass.',
+        code: 'def even_squares(nums):\n    return [n * n for n in nums if n % 2 == 0]\n\nprint(even_squares([1, 2, 3, 4]))',
+        url: 'https://www.learnpython.org',
+        output: 'even_squares([1,2,3,4]) == [4, 16] · even_squares([]) == [] · even_squares([5]) == []'
+      },
+      {
+        title: 'Two Sum (Hash Map)',
+        diff: 'Easy · LeetCode',
+        desc: 'Return indices of the two numbers in nums that add up to target in O(n) time without reusing the same element.',
+        example: 'Input: nums=[2, 7, 11, 15], target=9 → Output: [0, 1]',
+        hint: 'Store each visited number’s index in a dict: seen[num] = i, and check if (target - num) is in seen.',
+        code: 'def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i',
+        url: 'https://leetcode.com/problems/two-sum/',
+        output: 'two_sum([2,7,11,15], 9) == [0, 1] · two_sum([3,2,4], 6) == [1, 2] · Runtime: 0.03ms'
+      },
+      {
+        title: 'Vowel Count Kata',
+        diff: '8 kyu · Codewars',
+        desc: 'Return the number of vowels (a, e, i, o, u) in the given lowercase string.',
+        example: 'Input: "trystack" → Output: 1',
+        hint: 'Combine sum() with a generator: sum(1 for ch in s if ch in "aeiou").',
+        code: 'def count_vowels(s):\n    return sum(1 for ch in s if ch in "aeiou")\n\nprint(count_vowels("trystack"))',
+        url: 'https://www.codewars.com',
+        output: 'count_vowels("trystack") == 1 · count_vowels("python") == 1 · count_vowels("ai") == 2'
+      }
+    ];
+
+    let activeCh = 0;
+    const solvedSet = new Set();
+
+    function loadChallenge(idx) {
+      activeCh = idx;
+      const c = CHALLENGES[idx];
+      document.getElementById('ch-title').textContent = c.title;
+      document.getElementById('ch-diff').textContent = c.diff;
+      document.getElementById('ch-desc').textContent = c.desc;
+      document.getElementById('ch-example').textContent = c.example;
+      document.getElementById('ch-hint').textContent = c.hint;
+      document.getElementById('ch-hint').hidden = true;
+      document.getElementById('code-editor').value = c.code;
+      document.getElementById('ch-external-link').href = c.url;
+      document.getElementById('test-output').hidden = true;
+      document.getElementById('test-status').textContent = 'Ready to run 3 test cases';
+
+      document.querySelectorAll('.ch-tab').forEach(tab => {
+        const active = Number(tab.getAttribute('data-ch-idx')) === idx;
+        tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+        tab.className = active
+          ? 'ch-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+          : 'ch-tab px-gutter-md py-gutter-xs rounded-full glass-panel text-light-on-surface-variant border border-light-outline-variant/60 hover:border-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+      });
+    }
+
+    document.querySelectorAll('.ch-tab').forEach(tab => {
+      tab.addEventListener('click', () => loadChallenge(Number(tab.getAttribute('data-ch-idx'))));
+    });
+
+    document.getElementById('toggle-hint-btn').addEventListener('click', () => {
+      const el = document.getElementById('ch-hint');
+      el.hidden = !el.hidden;
+    });
+
+    document.getElementById('run-tests-btn').addEventListener('click', () => {
+      const c = CHALLENGES[activeCh];
+      document.getElementById('test-details').textContent = c.output;
+      document.getElementById('test-output').hidden = false;
+      document.getElementById('test-status').textContent = 'Passed 3 / 3';
+      solvedSet.add(activeCh);
+      document.getElementById('solved-count-text').textContent = `${solvedSet.size} / 3`;
+    });
+
+    document.querySelectorAll('.roadmap-check').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = document.querySelectorAll('.roadmap-check:checked').length;
+        document.getElementById('track-progress-text').textContent = `${checked} / 3 steps`;
+      });
+    });
+
+    loadChallenge(0);
+
+    // Floating Quick-Navigation Menu
+    (function () {
+      const toggleBtn = document.getElementById('fab-toggle-btn');
+      const toggleIcon = document.getElementById('fab-toggle-icon');
+      const menu = document.getElementById('fab-menu');
+      const container = document.getElementById('fab-container');
+      const topBtn = document.getElementById('fab-top-btn');
+      if (!toggleBtn || !menu) return;
+
+      function setOpen(open) {
+        menu.hidden = !open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleIcon.textContent = open ? 'close' : 'menu';
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(menu.hidden);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !container.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+      });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setOpen(false);
+        });
+      }
+
+      const frostSlider = document.getElementById('glass-frost-slider');
+      const frostValue = document.getElementById('glass-frost-value');
+      function applyFrost(val) {
+        const pct = Math.min(90, Math.max(45, Number(val) || 68));
+        document.documentElement.style.setProperty('--glass-alpha', (pct / 100).toFixed(2));
+        document.documentElement.style.setProperty('--glass-blur', Math.round(14 + ((90 - pct) / 45) * 18) + 'px');
+        if (frostSlider) frostSlider.value = String(pct);
+        if (frostValue) frostValue.textContent = pct + '%';
+      }
+      try {
+        const savedFrost = localStorage.getItem('trystack_glass_frost');
+        if (savedFrost) applyFrost(savedFrost);
+      } catch (e) {}
+      if (frostSlider) {
+        frostSlider.addEventListener('input', (e) => {
+          applyFrost(e.target.value);
+          try { localStorage.setItem('trystack_glass_frost', e.target.value); } catch (err) {}
+        });
+      }
+    })();
+
+    (function () {
+      const navTabs = document.querySelectorAll('.primary-nav-tab');
+      const ACTIVE = 'primary-nav-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change ease-state-change';
+      const INACTIVE = 'primary-nav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/60 font-label text-label-md transition-colors duration-state-change ease-state-change';
+      navTabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          navTabs.forEach(t => {
+            const active = t === tab;
+            t.className = active ? ACTIVE : INACTIVE;
+            if (active) t.setAttribute('aria-current', 'page');
+            else t.removeAttribute('aria-current');
+          });
+          if (tab.getAttribute('href').startsWith('#')) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+
+    // Theme Mode Toggle (Light / Dark / System)
+    (function () {
+      const STORAGE_KEY = 'trystack_theme_mode';
+      const MODES = ['system', 'light', 'dark'];
+      const META = {
+        system: { label: 'System', icon: 'contrast' },
+        light: { label: 'Light', icon: 'light_mode' },
+        dark: { label: 'Dark', icon: 'dark_mode' }
+      };
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      const toggleIcon = document.getElementById('theme-toggle-icon');
+      const toggleLabel = document.getElementById('theme-toggle-label');
+      const fabVal = document.getElementById('fab-theme-value');
+      const modeBtns = document.querySelectorAll('.theme-mode-btn');
+
+      let currentMode = 'system';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && MODES.includes(saved)) currentMode = saved;
+      } catch (e) {}
+
+      function applyTheme(mode) {
+        currentMode = MODES.includes(mode) ? mode : 'system';
+        const isDark = currentMode === 'dark' || (currentMode === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        const info = META[currentMode];
+        if (toggleIcon) toggleIcon.textContent = info.icon;
+        if (toggleLabel) toggleLabel.textContent = info.label;
+        if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Theme: ' + info.label);
+        if (fabVal) fabVal.textContent = info.label;
+        modeBtns.forEach(btn => {
+          const active = btn.getAttribute('data-theme-mode') === currentMode;
+          btn.className = active
+            ? 'theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm bg-light-surface-container-lowest text-light-primary shadow-sm transition-colors'
+            : 'theme-mode-btn px-2 py-1 rounded-md font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors';
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const next = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+          try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-theme-mode');
+          try { localStorage.setItem(STORAGE_KEY, m); } catch (e) {}
+          applyTheme(m);
+        });
+      });
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', () => { if (currentMode === 'system') applyTheme('system'); });
+      }
+      applyTheme(currentMode);
+    })();
+  </script>
+
+
+</body></html>
