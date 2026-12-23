@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/stitch_curated_developer_ai_directory/stitch_curated_developer_ai_directory/trystack_ai_learning_directory/code.html"
+    }
+  ]
+}
